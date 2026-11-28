@@ -133,3 +133,5 @@ Thumbs.db
 /stacks/caddy/local-root.crt
 
 /stacks/printrelay/credentials/
+
+/stacks/caddy/secrets/

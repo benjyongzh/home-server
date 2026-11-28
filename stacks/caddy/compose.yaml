@@ -13,13 +13,19 @@ services:
 
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./secrets/mqtt-ui-auth.caddy:/etc/caddy/mqtt-ui-auth.caddy:ro
       - ./data/data:/data
       - ./data/config:/config
 
     networks:
       - shared
+      - mqtt_bus
 
 networks:
   shared:
     external: true
     name: ${SHARED_NETWORK}
+
+  mqtt_bus:
+    external: true
+    name: mqtt_bus

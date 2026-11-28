@@ -40,5 +40,15 @@ printrelay.{$LOCAL_DOMAIN} {
 	reverse_proxy printrelay:8000
 }
 
-# Shared MQTT broker: mqtt.home.arpa -> this VM. Docker-only mqtt-broker:1883
-# on mqtt_bus; no HTTP reverse proxy or published LAN listener.
+# Shared MQTT broker: TCP mqtt-broker:1883 remains Docker-only.
+# MQTTX Web is served here; /mqtt proxies WebSocket to the private broker listener.
+mqtt.{$LOCAL_DOMAIN} {
+	tls internal
+	handle /mqtt {
+		reverse_proxy mqtt-broker:9001
+	}
+	handle {
+		import /etc/caddy/mqtt-ui-auth.caddy
+		reverse_proxy mqttx-web:80
+	}
+}

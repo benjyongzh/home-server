@@ -9,3 +9,7 @@ topic read printrelay/broker-test
 
 user broker-health
 topic read $SYS/broker/uptime
+
+user benj_yongzh
+topic read #
+topic read $SYS/#

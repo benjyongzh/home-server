@@ -81,7 +81,8 @@
 
 - Infra:
     - Mosquitto:
-        description: Shared MQTT broker — mqtt.home.arpa; authenticated Docker clients only
+        href: https://mqtt.home.arpa
+        description: Shared MQTT broker and read-only message viewer
 
     - Beszel:
         href: "{{HOMEPAGE_VAR_BESZEL_URL}}"

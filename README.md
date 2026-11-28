@@ -17,7 +17,7 @@ The repository currently provides:
 - A shared PostgreSQL server
 - A VPN-isolated torrent and media-automation stack
 - Bambuddy printer monitoring, PrintRelay exhaust monitoring, and a private
-  shared Mosquitto broker
+  shared Mosquitto broker and MQTTX Web message viewer
 
 ## How the repository works
 
@@ -112,6 +112,7 @@ name in `shared/.env`.
     ├── jellyfin/                   # Media streaming
     ├── nextcloud/                  # File sync and cloud storage
     ├── mosquitto/                  # Private authenticated shared MQTT broker
+    ├── mqttx-web/                  # Read-only browser MQTT viewer
     ├── postgres/                   # Shared PostgreSQL server
     ├── printrelay/                 # Observe-first exhaust monitoring and dashboard
     └── torrent/                    # VPN, torrents, and media automation
