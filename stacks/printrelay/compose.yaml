@@ -11,6 +11,7 @@ services:
     environment:
       PRINTRELAY_CONFIG: /etc/printrelay/config.yaml
       PRINTRELAY_ADMIN_HASH_FILE: /run/secrets/admin_hash
+      PRINTRELAY_ADMIN_USERNAME: ${PRINTRELAY_ADMIN_USERNAME:-admin}
       PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - ./config.yaml:/etc/printrelay/config.yaml:ro
