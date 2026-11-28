@@ -1,0 +1,11 @@
+user bambuddy
+topic write bambuddy/#
+
+user printrelay
+topic read bambuddy/status
+topic read bambuddy/printers/+/#
+topic write printrelay/#
+topic read printrelay/broker-test
+
+user broker-health
+topic read $SYS/broker/uptime

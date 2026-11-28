@@ -16,6 +16,8 @@ The repository currently provides:
 - File sync and cloud storage with Nextcloud
 - A shared PostgreSQL server
 - A VPN-isolated torrent and media-automation stack
+- Bambuddy printer monitoring, PrintRelay exhaust monitoring, and a private
+  shared Mosquitto broker
 
 ## How the repository works
 
@@ -102,13 +104,16 @@ name in `shared/.env`.
     ├── adguard/                    # DNS filtering
     ├── beszel/                     # Monitoring hub
     ├── beszel-agent/               # Host monitoring agent
+    ├── bambuddy/                   # Printer monitoring and external MQTT publisher
     ├── caddy/                      # Local reverse proxy
     ├── dockge/                     # Compose stack management UI
     ├── homepage/                   # Service dashboard
     ├── immich/                     # Photo management
     ├── jellyfin/                   # Media streaming
     ├── nextcloud/                  # File sync and cloud storage
+    ├── mosquitto/                  # Private authenticated shared MQTT broker
     ├── postgres/                   # Shared PostgreSQL server
+    ├── printrelay/                 # Observe-first exhaust monitoring and dashboard
     └── torrent/                    # VPN, torrents, and media automation
 ```
 

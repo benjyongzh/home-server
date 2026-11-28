@@ -118,3 +118,18 @@ node_modules/
 
 .DS_Store
 Thumbs.db
+
+# PrintRelay and broker private runtime files
+/stacks/mosquitto/config/passwd
+/stacks/mosquitto/health/
+/stacks/mosquitto/data/
+/stacks/printrelay/config.yaml
+/stacks/printrelay/secrets/
+/stacks/printrelay/data/
+/stacks/bambuddy/data/
+/stacks/bambuddy/logs/
+/stacks/bambuddy/secrets/
+/stacks/bambuddy/mqtt-password
+/stacks/caddy/local-root.crt
+
+/stacks/printrelay/credentials/

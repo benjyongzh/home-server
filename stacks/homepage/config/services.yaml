@@ -80,6 +80,9 @@
           password: "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}"
 
 - Infra:
+    - Mosquitto:
+        description: Shared MQTT broker — mqtt.home.arpa; authenticated Docker clients only
+
     - Beszel:
         href: "{{HOMEPAGE_VAR_BESZEL_URL}}"
         icon: beszel.png
@@ -102,3 +105,11 @@
           url: "{{HOMEPAGE_VAR_ADGUARD_URL}}"
           username: "{{HOMEPAGE_VAR_ADGUARD_USERNAME}}"
           password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
+
+- 3d-printing:
+    - Bambuddy:
+        href: https://bambuddy.home.arpa
+        description: Printer monitoring and MQTT telemetry
+    - PrintRelay:
+        href: https://printrelay.home.arpa
+        description: Local exhaust automation and WLED status

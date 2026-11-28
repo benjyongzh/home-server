@@ -1,0 +1,27 @@
+name: bambuddy
+services:
+  bambuddy:
+    image: ${BAMBUDDY_IMAGE:?Set BAMBUDDY_IMAGE}
+    container_name: bambuddy
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      TZ: ${TZ}
+      PUID: ${PUID}
+      PGID: ${PGID}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - shared
+      - mqtt_bus
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+networks:
+  shared:
+    external: true
+    name: ${SHARED_NETWORK}
+  mqtt_bus:
+    external: true
+    name: mqtt_bus

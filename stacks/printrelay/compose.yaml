@@ -1,0 +1,38 @@
+name: printrelay
+services:
+  printrelay:
+    image: ${PRINTRELAY_IMAGE:?Set PRINTRELAY_IMAGE}
+    container_name: printrelay
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PRINTRELAY_CONFIG: /etc/printrelay/config.yaml
+      PRINTRELAY_ADMIN_HASH_FILE: /run/secrets/admin_hash
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./config.yaml:/etc/printrelay/config.yaml:ro
+      - ./data:/var/lib/printrelay
+      - ./secrets:/run/secrets:ro
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks:
+      - shared
+      - mqtt_bus
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+networks:
+  shared:
+    external: true
+    name: ${SHARED_NETWORK}
+  mqtt_bus:
+    external: true
+    name: mqtt_bus
