@@ -1,6 +1,6 @@
 # Printer automation stacks on this VM
 
-Source checkout: `/home/benj_yongzh/repositories/printrelay`, commit `e41c54c642315b82d0053ad468327d8c4b18ecd7`. Deployed image: `printrelay:e41c54c` (`sha256:b3378291a5164928228218cece9a6ab6aa68924ec886ff0256e0ac525c4f73da`). Rebuild from that source revision before recovery on a new host.
+Source checkout: `/home/benj_yongzh/repositories/printrelay`, commit `08976a9d52c8cea79d2b5e6e88badac1c702d914`. Deployed image: `printrelay:08976a9` (`sha256:c16b52ea24e26748993bbcaf1566edc2db1651ecef836b13dd94a0097c6d71c6`). Rebuild from that source revision before recovery on a new host.
 
 All three services follow the existing `/opt/stacks/<name>` arrangement and `/opt/shared/compose.sh` launcher:
 
