@@ -8,7 +8,7 @@ The repository currently provides:
 
 - Local DNS and filtering with AdGuard Home
 - Local reverse proxy routes with Caddy
-- A Homepage dashboard
+- A Homepage dashboard with read-only Bambuddy and Mosquitto metrics
 - Docker stack management with Dockge
 - System monitoring with Beszel and Beszel Agent
 - Media streaming with Jellyfin
@@ -108,6 +108,7 @@ name in `shared/.env`.
     ├── caddy/                      # Local reverse proxy
     ├── dockge/                     # Compose stack management UI
     ├── homepage/                   # Service dashboard
+    ├── homepage-metrics/           # Read-only Bambuddy and Mosquitto metrics bridge
     ├── immich/                     # Photo management
     ├── jellyfin/                   # Media streaming
     ├── nextcloud/                  # File sync and cloud storage

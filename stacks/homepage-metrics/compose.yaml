@@ -1,0 +1,33 @@
+name: homepage-metrics
+services:
+  homepage-metrics:
+    image: ${HOMEPAGE_METRICS_IMAGE:?Set a built metrics image}
+    container_name: homepage-metrics
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    volumes:
+      - ./secrets/bambuddy_api_key:/run/secrets/bambuddy_api_key:ro
+      - ./secrets/mqtt_password:/run/secrets/mqtt_password:ro
+    networks:
+      - shared
+      - mqtt_bus
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+networks:
+  shared:
+    external: true
+    name: ${SHARED_NETWORK}
+  mqtt_bus:
+    external: true
+    name: mqtt_bus
