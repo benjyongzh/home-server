@@ -83,6 +83,8 @@
     - Mosquitto:
         href: https://mqtt.home.arpa
         description: Shared MQTT broker and read-only message viewer
+        server: my-docker
+        container: mosquitto
 
     - Beszel:
         href: "{{HOMEPAGE_VAR_BESZEL_URL}}"
@@ -111,6 +113,9 @@
     - Bambuddy:
         href: https://bambuddy.home.arpa
         description: Printer monitoring and MQTT telemetry
+        siteMonitor: http://bambuddy:8000/health
+        server: my-docker
+        container: bambuddy
     - PrintRelay:
         href: https://printrelay.home.arpa
         description: Local exhaust automation and WLED status
